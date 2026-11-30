@@ -1,0 +1,132 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+enum Role {
+  OWNER
+  ADMIN
+  EDITOR
+}
+
+enum ProductStatus {
+  DRAFT
+  PUBLISHED
+}
+
+enum FacilityType {
+  SPINNING
+  WEAVING
+  KNITTING
+  DYEING
+  SEWING
+  FINISHING
+}
+
+model User {
+  id           String       @id @default(cuid())
+  email        String       @unique
+  passwordHash String
+  name         String
+  createdAt    DateTime     @default(now())
+  memberships  Membership[]
+}
+
+model Brand {
+  id          String       @id @default(cuid())
+  name        String
+  slug        String       @unique
+  country     String?
+  website     String?
+  logoUrl     String?
+  createdAt   DateTime     @default(now())
+  memberships Membership[]
+  products    Product[]
+  facilities  Facility[]
+}
+
+model Membership {
+  userId    String
+  brandId   String
+  role      Role     @default(EDITOR)
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  brand     Brand    @relation(fields: [brandId], references: [id], onDelete: Cascade)
+
+  @@id([userId, brandId])
+}
+
+model Product {
+  id               String            @id @default(cuid())
+  brandId          String
+  name             String
+  sku              String
+  category         String
+  description      String?
+  imageUrl         String?
+  careInstructions String?
+  status           ProductStatus     @default(DRAFT)
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  brand            Brand             @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  materials        ProductMaterial[]
+  batches          Batch[]
+
+  @@unique([brandId, sku])
+  @@index([brandId])
+}
+
+model ProductMaterial {
+  id         String  @id @default(cuid())
+  productId  String
+  fibre      String
+  percentage Int
+  product    Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, fibre])
+}
+
+model Facility {
+  id        String       @id @default(cuid())
+  brandId   String
+  name      String
+  country   String
+  city      String?
+  type      FacilityType
+  createdAt DateTime     @default(now())
+  brand     Brand        @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  batches   Batch[]
+
+  @@index([brandId])
+}
+
+model Batch {
+  id             String   @id @default(cuid())
+  productId      String
+  facilityId     String
+  code           String
+  productionDate DateTime
+  quantity       Int
+  createdAt      DateTime @default(now())
+  product        Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  facility       Facility @relation(fields: [facilityId], references: [id], onDelete: Restrict)
+  items          Item[]
+
+  @@unique([productId, code])
+}
+
+model Item {
+  id        String   @id @default(cuid())
+  batchId   String
+  publicId  String   @unique
+  createdAt DateTime @default(now())
+  batch     Batch    @relation(fields: [batchId], references: [id], onDelete: Cascade)
+} 
