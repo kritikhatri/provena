@@ -1,4 +1,5 @@
 {
+  "type": "commonjs",
   "name": "server",
   "version": "1.0.0",
   "description": "",
@@ -10,13 +11,16 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
   "devDependencies": {
-    "prisma": "^7.10.1"
+    "prisma": "^7.10.1",
+    "tsx": "^4.23.15"
   },
   "dependencies": {
+    "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
-    "dotenv": "^18.0.10"
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.10",
+    "nanoid": "^6.0.2"
   },
   "allowScripts": {
     "prisma@7.10.1": true,
