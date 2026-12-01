@@ -2,7 +2,7 @@ import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import publicRoutes from "./routes/public.js";
-
+import authRoutes from "./routes/auth.js";
 export const app = express();
 
 app.use(helmet());
@@ -14,7 +14,7 @@ app.get("/api/health", (req, res) => {
 });
 
 app.use("/api/public", publicRoutes);
-
+app.use("/api/auth", authRoutes);
 // Any route that doesn't exist
 app.use((req, res) => {
   res.status(404).json({ error: "Not found" });
