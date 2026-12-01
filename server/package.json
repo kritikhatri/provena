@@ -1,12 +1,15 @@
 {
-  "type": "commonjs",
+  "type": "module",
   "name": "server",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "postinstall": "prisma skills sync || exit 0"
+    "postinstall": "prisma skills sync || exit 0",
+    "dev": "tsx watch src/index.js",
+    "start": "tsx src/index.js"
+
   },
   "keywords": [],
   "author": "",
@@ -19,7 +22,10 @@
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
     "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
     "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "helmet": "^8.3.0",
     "nanoid": "^6.0.2"
   },
   "allowScripts": {
