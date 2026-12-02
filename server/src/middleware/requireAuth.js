@@ -14,6 +14,6 @@ export function requireAuth(req, res, next) {
     req.userId = payload.sub;
     next();
   } catch {
-    return res.status(401).json({ error: "Session expired, please log in again" });
+    return res.status(401).json({ error: "Invalid or expired session, please log in again" });
   }
 }
